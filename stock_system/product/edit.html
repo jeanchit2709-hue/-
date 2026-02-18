@@ -1,0 +1,88 @@
+<?php
+include('../config/db.php');
+
+if (isset($_GET['id'])) {
+    $id = $_GET['id'];
+
+    $sql = "SELECT * FROM products WHERE id = '$id'";
+    $result = mysqli_query($conn, $sql);
+    $row = mysqli_fetch_assoc($result);
+}
+
+
+if (isset($_POST['update'])) {
+
+    $id = $_POST['id'];
+    $code = $_POST['code'];
+    $name = $_POST['name'];
+    $qty = $_POST['qty'];
+    $price = $_POST['price'];
+
+    $sql = "UPDATE products 
+            SET code='$code',
+                name='$name',
+                qty='$qty',
+                price='$price'
+            WHERE id='$id'";
+
+    mysqli_query($conn, $sql);
+
+    header("Location: index.php");
+    exit();
+}
+?>
+<!DOCTYPE html>
+<html lang="th">
+<head>
+    <meta charset="UTF-8">
+    <title>แก้ไขสินค้า</title>
+    <link rel="stylesheet" href="../css/style.css">
+</head>
+<body>
+
+<div class="container">
+    <div class="card">
+        <h2>✏️ แก้ไขสินค้า</h2>
+
+                    <form method="post">
+
+                <!-- สำคัญมาก ต้องมี hidden id -->
+                <input type="hidden" name="id" value="<?php echo $row['id']; ?>">
+
+                <div class="form-group">
+                    <label>รหัสสินค้า</label>
+                    <input type="text" name="code" value="<?php echo $row['code']; ?>" required>
+                </div>
+
+                <div class="form-group">
+                    <label>ชื่อสินค้า</label>
+                    <input type="text" name="name" value="<?php echo $row['name']; ?>" required>
+                </div>
+
+                <div class="form-group">
+                    <label>จำนวนคงเหลือ</label>
+                    <input type="number" name="qty" 
+                        value="<?php echo $row['qty']; ?>" 
+                        min="0" required>
+                </div>
+
+                <div class="form-group">
+                    <label>ราคา (บาท)</label>
+                    <input type="number" step="0.01" name="price" 
+                        value="<?php echo $row['price']; ?>" 
+                        required>
+                </div>
+
+                <div class="form-btn">
+                    <button name="update">อัปเดต</button>
+                    <a href="index.php" class="btn-back">↩ ยกเลิก</a>
+                </div>
+
+            </form>
+            </div>
+        </form>
+    </div>
+</div>
+
+</body>
+</html>

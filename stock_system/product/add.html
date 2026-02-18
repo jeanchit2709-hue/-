@@ -1,0 +1,70 @@
+<?php
+session_start();
+if(!isset($_SESSION['user'])){
+    header("Location: ../auth/login.php");
+    exit;
+}
+
+include "../config/db.php";
+
+/* ===== เมื่อกดปุ่มบันทึก ===== */
+if($_SERVER["REQUEST_METHOD"] == "POST"){
+    $code  = $_POST['code'];
+    $name  = $_POST['name'];
+    $qty   = $_POST['qty'];
+    $price = $_POST['price'];
+
+    $sql = "INSERT INTO products (code, name, qty, price)
+            VALUES ('$code','$name','$qty','$price')";
+
+    if(mysqli_query($conn, $sql)){
+        header("Location: index.php");
+        exit;
+    }else{
+        echo "เกิดข้อผิดพลาด: " . mysqli_error($conn);
+    }
+}
+?>
+
+<!DOCTYPE html>
+<html lang="th">
+<head>
+    <meta charset="UTF-8">
+    <title>เพิ่มสินค้า</title>
+    <link rel="stylesheet" href="../css/style.css">
+</head>
+<body class="dashboard-page">
+
+<div class="container">
+    <div class="form-box">
+    <h2>📦 เพิ่มสินค้า</h2>
+
+    <form method="post">
+        <div class="form-group">
+            <label>รหัสสินค้า</label>
+            <input type="text" name="product_id" required>
+        </div>
+
+        <div class="form-group">
+            <label>ชื่อสินค้า</label>
+            <input type="text" name="product_name" required>
+        </div>
+
+        <div class="form-group">
+            <label>จำนวน</label>
+            <input type="number" name="qty" required>
+        </div>
+
+        <div class="form-group">
+            <label>ราคา (บาท)</label>
+            <input type="number" name="price" required>
+        </div>
+
+        <button type="submit" class="btn btn-save">💾 บันทึกข้อมูล</button>
+        <a href="index.php" class="btn btn-back">↩ กลับ</a>
+    </form>
+</div>
+</div>
+
+</body>
+</html>

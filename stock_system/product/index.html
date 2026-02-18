@@ -1,0 +1,167 @@
+<?php
+session_start();
+if(!isset($_SESSION['user'])){
+    header("Location: ../auth/login.php");
+}
+include "../config/db.php";
+
+$sort = $_GET['sort'] ?? '';
+
+$order = "ORDER BY name ASC"; // default ก-ฮ
+
+if($sort == 'name_desc'){
+    $order = "ORDER BY name DESC";
+}
+elseif($sort == 'id_asc'){
+    $order = "ORDER BY id ASC";
+}
+elseif($sort == 'id_desc'){
+    $order = "ORDER BY id DESC";
+}
+
+$status = $_GET['status'] ?? '';
+
+/* รับค่าค้นหา */
+$search = $_GET['search'] ?? '';
+
+
+/* ถ้ามีการค้นหา */
+$where = "WHERE (code LIKE ? OR name LIKE ?)";
+$params = ["%$search%", "%$search%"];
+$types = "ss";
+
+if($status == 'out'){
+    $where .= " AND qty = 0";
+}
+elseif($status == 'low'){
+    $where .= " AND qty <= 5 AND qty > 0";
+}
+elseif($status == 'ok'){
+    $where .= " AND qty > 5";
+}
+
+$sql = "SELECT * FROM products $where $order";
+
+    
+
+$where = "WHERE 1=1";
+
+if(!empty($search)){
+    $where .= " AND (code LIKE '%$search%' OR name LIKE '%$search%')";
+}
+
+if($status == 'out'){
+    $where .= " AND qty = 0";
+}
+elseif($status == 'low'){
+    $where .= " AND qty <= 5 AND qty > 0";
+}
+elseif($status == 'ok'){
+    $where .= " AND qty > 5";
+}
+
+$sql = "SELECT * FROM products $where $order";
+$result = mysqli_query($conn, $sql);
+?>
+
+<!DOCTYPE html>
+<html lang="th">
+<head>
+<meta charset="UTF-8">
+<title>จัดการสินค้า</title>
+<link rel="stylesheet" href="../css/style.css">
+</head>
+<body class="dashboard-page">
+
+<div class="dashboard-box" style="width:700px;">
+    <h1>📋 รายการสินค้า</h1>
+
+    <a href="add.php" class="btn-add">➕ เพิ่มสินค้า</a>
+<form method="get" class="search-box">
+
+    <input 
+        type="text" 
+        name="search" 
+        placeholder="🔍 ค้นหารหัสหรือชื่อสินค้า"
+        value="<?= $_GET['search'] ?? '' ?>"
+    >
+
+    <select name="sort">
+        <option value="">-- เรียงตาม --</option>
+        <option value="name_asc" <?= ($_GET['sort'] ?? '')=='name_asc'?'selected':'' ?>>ชื่อสินค้า (ก-ฮ)</option>
+        <option value="name_desc" <?= ($_GET['sort'] ?? '')=='name_desc'?'selected':'' ?>>ชื่อสินค้า (ฮ-ก)</option>
+        <option value="id_asc" <?= ($_GET['sort'] ?? '')=='id_asc'?'selected':'' ?>>รหัสสินค้า (น้อย-มาก)</option>
+        <option value="id_desc" <?= ($_GET['sort'] ?? '')=='id_desc'?'selected':'' ?>>รหัสสินค้า (มาก-น้อย)</option>
+    </select>
+
+        <select name="status">
+        <option value="">-- ทุกสถานะ --</option>
+        <option value="out" <?= ($_GET['status'] ?? '')=='out'?'selected':'' ?>>
+            ❌ หมดสต๊อก
+        </option>
+        <option value="low" <?= ($_GET['status'] ?? '')=='low'?'selected':'' ?>>
+            ⚠ ใกล้หมด
+        </option>
+        <option value="ok" <?= ($_GET['status'] ?? '')=='ok'?'selected':'' ?>>
+            ✅ พร้อมขาย
+        </option>
+    </select>
+
+
+    <button type="submit">ค้นหา</button>
+
+</form>
+
+
+
+    <?php if (!empty($_GET['search'])): ?>
+        <a href="index.php" class="btn-clear">ล้าง</a>
+    <?php endif; ?>
+
+    <table class="stock-table">
+        <tr>
+            <th>รหัส</th>
+            <th>ชื่อสินค้า</th>
+            <th>จำนวน</th>
+            <th>ราคา</th>
+            <th>สถานะ</th>
+            <th>จัดการ</th>
+        </tr>
+
+        <?php while($row=mysqli_fetch_assoc($result)){ ?>
+        <tr>
+            <td><?= $row['code']; ?></td>
+            <td><?= $row['name']; ?></td>
+            <td><?= $row['qty']; ?></td>
+            <td><?= number_format($row['price'],2); ?></td>
+            <td>
+            <?php
+            if($row['qty'] == 0){
+                echo "<span style='color:red;'>❌ หมดสต๊อก</span>";
+            }
+            elseif($row['qty'] <= 5){
+                echo "<span style='color:orange;'>⚠ ใกล้หมด</span>";
+            }
+            else{
+                echo "<span style='color:green;'>✅ พร้อมขาย</span>";
+            }
+            ?>
+            </td>
+            <td>
+                <a href="edit.php?id=<?= $row['id']; ?>" class="btn-edit">✏ แก้ไข</a>
+                <a href="delete.php?id=<?= $row['id']; ?>" 
+                   class="btn-delete"
+                   onclick="return confirm('ต้องการลบสินค้านี้หรือไม่?')">
+                   ❌ ลบ
+                </a>
+            </td>
+        </tr>
+        <?php } ?>
+    </table>
+
+    <br>
+    <a href="../index.php">⬅ กลับหน้า Dashboard</a>
+</div>
+
+</body>
+</html>

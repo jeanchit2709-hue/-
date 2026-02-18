@@ -1,0 +1,17 @@
+<?php
+include "../config/db.php";
+
+$total = mysqli_fetch_row(mysqli_query($conn,"SELECT COUNT(*) FROM products"))[0];
+$out = mysqli_fetch_row(mysqli_query($conn,"SELECT COUNT(*) FROM products WHERE qty=0"))[0];
+$low = mysqli_fetch_row(mysqli_query($conn,"SELECT COUNT(*) FROM products WHERE qty<=5 AND qty>0"))[0];
+$ok = mysqli_fetch_row(mysqli_query($conn,"SELECT COUNT(*) FROM products WHERE qty>5"))[0];
+?>
+
+<h2>📊 รายงานสรุปสินค้า</h2>
+
+<p>📦 สินค้าทั้งหมด: <?= $total ?></p>
+<p style="color:red;">❌ หมดสต๊อก: <?= $out ?></p>
+<p style="color:orange;">⚠ ใกล้หมด: <?= $low ?></p>
+<p style="color:green;">✅ พร้อมขาย: <?= $ok ?></p>
+
+<a href="index.php">⬅ กลับหน้ารายการสินค้า</a>

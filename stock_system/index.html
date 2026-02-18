@@ -1,0 +1,43 @@
+<?php
+session_start();
+if(!isset($_SESSION['user'])){
+    header("Location: auth/login.php");
+}
+?>
+
+<!DOCTYPE html>
+<html lang="th">
+<head>
+<meta charset="UTF-8">
+<title>Dashboard | ระบบจัดการสต๊อกสินค้า</title>
+<link rel="stylesheet" href="css/style.css">
+</head>
+
+<body class="dashboard-page">
+
+<div class="dashboard-box">
+    <h1>📦 ระบบจัดการสต็อกสินค้า</h1>
+    <p class="welcome">โครงการระบบจัดการสต็อกสินค้า | ระดับ ปวช</p>
+
+    <div class="menu-box">
+        <a href="product/index.php" class="menu-card product">
+            📦 จัดการสินค้า
+        </a>
+
+        <a href="sale/index.php" class="menu-card sale">
+            🛒 ขายสินค้า
+        </a>
+
+        <a href="report.php" class="menu-card report">
+            📊 รายงานสินค้า
+        </a>
+
+        <a href="auth/logout.php" class="menu-card logout">
+            🚪 ออกจากระบบ
+        </a>
+    </div>
+</div>
+
+
+</body>
+</html>

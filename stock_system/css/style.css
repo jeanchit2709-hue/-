@@ -1,0 +1,392 @@
+/* Reset */
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+}
+
+body{
+    font-family: 'Segoe UI', Tahoma, sans-serif;
+}
+
+/* ===================== */
+/* DASHBOARD */
+/* ===================== */
+
+/* ================= DASHBOARD NEW ================= */
+
+.dashboard-page{
+    min-height:100vh;
+    background: linear-gradient(135deg,#1e3a8a,#2563eb);
+    display:flex;
+    justify-content:center;
+    align-items:center;
+}
+
+.dashboard-box{
+    background:#ffffff;
+    width:800px;
+    padding:50px;
+    border-radius:25px;
+    box-shadow:0 30px 60px rgba(0,0,0,0.25);
+    text-align:center;
+}
+
+.dashboard-box h1{
+    font-size:30px;
+    margin-bottom:10px;
+    color:#1e3a8a;
+}
+
+.welcome{
+    color:#64748b;
+    margin-bottom:40px;
+}
+
+.menu-box {
+    display: grid;
+    grid-template-columns: repeat(2, 250px);
+    justify-content: center;
+    gap: 30px;   /* เพิ่มจาก 20 → 30 */
+}
+
+/* ปุ่มใหม่ทั้งหมด */
+.menu-card{
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    padding:18px;
+    font-size:18px;
+    font-weight:600;
+    border-radius:16px;
+    text-decoration:none;
+    background:white;
+    transition:0.3s ease;
+    box-shadow:0 5px 15px rgba(0,0,0,0.08);
+}
+/* สีแต่ละปุ่ม */
+.menu-card.product{ color:#2563eb; }
+.menu-card.sale{ color:#16a34a; }
+.menu-card.report{ color:#7c3aed; }
+.menu-card.logout{ color:#dc2626; }
+
+/* Hover */
+.menu-card:hover{
+    transform: translateY(-5px);
+    box-shadow:0 15px 25px rgba(0,0,0,0.15);
+}
+
+/* ===================== */
+/* LOGIN */
+/* ===================== */
+
+.login-page{
+    min-height:100vh;
+    background: linear-gradient(135deg,#2563eb,#60a5fa);
+    display:flex;
+    justify-content:center;
+    align-items:center;
+}
+
+.login-box{
+    background:white;
+    width:380px;
+    padding:40px;
+    border-radius:18px;
+    box-shadow:0 25px 50px rgba(0,0,0,0.2);
+}
+
+.login-header{
+    text-align:center;
+    margin-bottom:25px;
+}
+
+.login-header h1{
+    color:#2563eb;
+}
+
+.login-box label{
+    display:block;
+    margin-top:15px;
+    margin-bottom:5px;
+    font-size:14px;
+}
+
+.login-box input{
+    width:100%;
+    padding:12px;
+    border-radius:8px;
+    border:1px solid #cbd5e1;
+    font-size:14px;
+}
+
+.login-box input:focus{
+    outline:none;
+    border-color:#2563eb;
+}
+
+.login-box button{
+    width:100%;
+    margin-top:20px;
+    padding:12px;
+    border:none;
+    border-radius:8px;
+    background:#2563eb;
+    color:white;
+    font-size:15px;
+    cursor:pointer;
+    transition:0.3s;
+}
+
+.login-box button:hover{
+    background:#1d4ed8;
+}
+
+/* ===================== */
+/* TABLE */
+/* ===================== */
+
+.container{
+    padding:40px;
+}
+
+.stock-table{
+    width:100%;
+    border-collapse:collapse;
+    background:white;
+    border-radius:12px;
+    overflow:hidden;
+    box-shadow:0 10px 25px rgba(0,0,0,0.08);
+}
+
+.stock-table th{
+    background:#1e3a8a;
+    color:white;
+    padding:12px;
+}
+
+.stock-table td{
+    padding:12px;
+    text-align:center;
+    border-bottom:1px solid #eee;
+}
+
+.stock-table tr:hover{
+    background:#f1f5f9;
+}
+
+/* Buttons */
+.btn-add{
+    display:inline-block;
+    margin-bottom:15px;
+    padding:10px 18px;
+    background:#2563eb;
+    color:white;
+    border-radius:8px;
+    text-decoration:none;
+    font-size:14px;
+}
+
+.btn-add:hover{
+    background:#1d4ed8;
+}
+
+.btn-edit{
+    color:#2563eb;
+    text-decoration:none;
+}
+
+.btn-delete{
+    color:#dc2626;
+    text-decoration:none;
+}
+
+/* ===== หน้าเพิ่มสินค้า ===== */
+body{
+    margin:0;
+    font-family: 'Segoe UI', Tahoma, sans-serif;
+    background: linear-gradient(135deg,#1e3c72,#2a5298);
+    height:100vh;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+}
+
+/* กล่องฟอร์ม */
+.form-box{
+    background:#ffffff;
+    padding:40px;
+    width:400px;
+    border-radius:15px;
+    box-shadow:0 10px 30px rgba(0,0,0,0.3);
+    animation:fadeIn 0.5s ease-in-out;
+}
+
+.form-box h2{
+    text-align:center;
+    margin-bottom:25px;
+    color:#2a5298;
+}
+
+/* กลุ่ม input */
+.form-group{
+    margin-bottom:15px;
+}
+
+.form-group label{
+    display:block;
+    margin-bottom:5px;
+    font-weight:600;
+}
+
+.form-group input{
+    width:100%;
+    padding:10px;
+    border-radius:8px;
+    border:1px solid #ccc;
+    transition:0.3s;
+}
+
+.form-group input:focus{
+    border-color:#2a5298;
+    outline:none;
+    box-shadow:0 0 5px rgba(42,82,152,0.5);
+}
+
+/* ปุ่ม */
+.btn{
+    width:100%;
+    padding:10px;
+    border:none;
+    border-radius:8px;
+    font-size:16px;
+    cursor:pointer;
+    transition:0.3s;
+    margin-top:10px;
+}
+
+.btn-save{
+    background:#28a745;
+    color:white;
+}
+
+.btn-save:hover{
+    background:#218838;
+}
+
+.btn-back{
+    background:#dc3545;
+    color:white;
+    text-decoration:none;
+    display:inline-block;
+    text-align:center;
+}
+
+.btn-back:hover{
+    background:#c82333;
+}
+
+/* animation */
+@keyframes fadeIn{
+    from{opacity:0; transform:translateY(-10px);}
+    to{opacity:1; transform:translateY(0);}
+}
+
+/* Reset */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: 'Segoe UI', sans-serif;
+}
+
+/* พื้นหลัง */
+body {
+    height: 100vh;
+    background: linear-gradient(135deg, #1e3c72, #2a5298);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+/* กล่องหลัก */
+.container {
+    width: 100%;
+    display: flex;
+    justify-content: center;
+}
+
+/* การ์ด */
+.card {
+    background: white;
+    padding: 35px;
+    width: 380px;
+    border-radius: 15px;
+    box-shadow: 0 10px 30px rgba(0,0,0,0.2);
+}
+
+/* หัวข้อ */
+.card h2 {
+    text-align: center;
+    margin-bottom: 25px;
+    color: #333;
+}
+
+/* กลุ่มฟอร์ม */
+.form-group {
+    margin-bottom: 18px;
+}
+
+.form-group label {
+    display: block;
+    margin-bottom: 6px;
+    font-weight: bold;
+}
+
+.form-group input {
+    width: 100%;
+    padding: 10px;
+    border-radius: 8px;
+    border: 1px solid #ccc;
+    transition: 0.3s;
+}
+
+.form-group input:focus {
+    border-color: #2a5298;
+    outline: none;
+    box-shadow: 0 0 5px rgba(42,82,152,0.5);
+}
+
+/* ปุ่ม */
+.form-btn {
+    display: flex;
+    justify-content: space-between;
+    margin-top: 20px;
+}
+
+.form-btn button {
+    background: #2a5298;
+    color: white;
+    border: none;
+    padding: 10px 18px;
+    border-radius: 8px;
+    cursor: pointer;
+    transition: 0.3s;
+}
+
+.form-btn button:hover {
+    background: #1e3c72;
+}
+
+.btn-back {
+    text-decoration: none;
+    background: #dc3545;
+    color: white;
+    padding: 10px 18px;
+    border-radius: 8px;
+    transition: 0.3s;
+}
+
+.btn-back:hover {
+    background: #b52a37;
+}
